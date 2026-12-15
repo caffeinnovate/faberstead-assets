@@ -1,0 +1,62 @@
+{
+  "set": "lookup-check-v4",
+  "release": "https://github.com/caffeinnovate/faberstead-assets/releases/tag/lookup-check-v4",
+  "outputs": {
+    "model.onnx": {"sha256": "4ce2945c15452b2762e1ea95c334ccd54e3b94ea73342a5f1b79d8fd09b9f19e", "size": 133058823},
+    "tokenizer.json": {"sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66", "size": 711396}
+  },
+  "export": {
+    "reproducible": "byte-identical",
+    "command": "python3 verify.py lookup-check-v4",
+    "script": "export.py",
+    "environment": "Dockerfile: python:3.12.16-slim-trixie by digest, packages from requirements.txt with --require-hashes",
+    "platform": "linux/amd64",
+    "versions": {"python": "3.12.16", "torch": "2.15.0+cpu", "transformers": "5.22.0", "tokenizers": "0.23.3", "onnx": "1.23.2"},
+    "inputs": {
+      "model.pt": {
+        "sha256": "8e3a90ba741af83ce21fe3d4d82a51f71502c84823936f0e32fd37f3d9080276",
+        "size": 133507087,
+        "url": null,
+        "from": "training below"
+      },
+      "config.json": {
+        "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+        "size": 743,
+        "url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json"
+      },
+      "tokenizer.json": {
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "size": 711396,
+        "url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer.json"
+      },
+      "tokenizer_config.json": {
+        "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+        "size": 366,
+        "url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json"
+      }
+    }
+  },
+  "training": {
+    "reproducible": "equivalent, not byte-identical: a rerun with the same script, data, seed, machine and packages gives a different model.pt (largest weight change 2.5e-5), whose answers moved by at most 2.5e-6 and never crossed the 3% bar on the 578 development messages in either tool setting",
+    "command": "python train_mac.py small-logit",
+    "script": {"file": "train_mac.py", "sha256": "9594858368fec2ac6ee22ffa01cf99b457503013814fa6b666c5a36083552b61"},
+    "base_model": {
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "license": "MIT",
+      "model.safetensors_sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad"
+    },
+    "data": {
+      "train.jsonl": {
+        "sha256": "9839bde5eb83120e918815dc470b920f34a332ed2070ac2c247eaf411e6e121d",
+        "size": 5423317,
+        "rows": 16000,
+        "url": null,
+        "contents": "8,000 English first messages from allenai/WildChat-1M (ODC-BY 1.0) shards train-00011 to train-00013, each twice: prefixed 'tools: web' and 'tools: web, project, files, mail, calendar', clipped to the first and last 600 characters when longer than 1,200; y is a larger local model's lookup probability for that message and tool setting"
+      }
+    },
+    "settings": {"pooling": "cls", "loss": "MSE on the teacher's log-odds", "learning_rate": 5e-05, "epochs": 3, "batch": 32, "max_tokens": 128, "seed": 0},
+    "hardware": "Apple M5 Max GPU (PyTorch MPS), macOS 27.2.1",
+    "versions": {"python": "3.15.2", "torch": "2.15.0", "transformers": "5.27.1", "tokenizers": "0.23.3", "huggingface_hub": "2.7.0", "safetensors": "0.8.0", "numpy": "2.5.5"}
+  }
+}

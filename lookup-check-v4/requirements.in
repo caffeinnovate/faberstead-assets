@@ -1,0 +1,7 @@
+# The export environment: the versions that produced the published files.
+# Locked with hashes into requirements.txt by `python3 lock.py lookup-check-v4`.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+transformers==5.22.0
+tokenizers==0.23.3
+onnx==1.23.2
