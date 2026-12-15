@@ -85,3 +85,11 @@ Faberstead uses. A rerun of v4's training moved answers by at most 3.7e-6.
 
 To update a set's export packages, edit `requirements.in`, then run
 `python3 lock.py <set>` to rewrite `requirements.txt` with each wheel's sha256.
+
+## Licence
+
+This repository's code and the fine-tuned weights it publishes (`model.onnx`,
+`model.pt`) are under the MIT licence in [`LICENSE`](LICENSE). They contain
+BAAI/bge-small-en-v1.5 (MIT), and `train.jsonl`'s messages come from WildChat-1M
+(ODC-BY 1.0). Their notices are in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
