@@ -2,7 +2,7 @@
 """Rebuild a published asset set and check it, byte for byte, against its provenance and release.
 
     python3 verify.py lookup-check-v4 [--inputs DIR] [--keep-image]
-    python3 verify.py lookup-check-v4 --retrained model.pt --train-data train.jsonl [--inputs DIR]
+    python3 verify.py lookup-check-v4 --retrained model.pt --train-data train.jsonl
 
 1. Gathers the export inputs listed in <set>/provenance.json, from --inputs DIR if a file of
    that name is there, otherwise from its recorded URL, and stops if any sha256 differs.
@@ -44,7 +44,7 @@ def gather(inputs, source, dest):
         elif want.get('url'):
             urllib.request.urlretrieve(want['url'], target)
         else:
-            sys.exit(f'{name} is not published yet: pass --inputs with a directory that holds it')
+            sys.exit(f'{name} has no recorded URL: pass --inputs with a directory that holds it')
         got = sha256(target)
         if got != want['sha256']:
             sys.exit(f'{name}: sha256 {got}, provenance.json records {want["sha256"]}')

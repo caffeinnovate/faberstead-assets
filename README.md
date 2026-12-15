@@ -16,6 +16,10 @@ files and the like) would make an answer better.
 |---|---|
 | `model.onnx` | `4ce2945c15452b2762e1ea95c334ccd54e3b94ea73342a5f1b79d8fd09b9f19e` |
 | `tokenizer.json` | `d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66` |
+| `model.pt` | `8e3a90ba741af83ce21fe3d4d82a51f71502c84823936f0e32fd37f3d9080276` |
+
+Faberstead uses the first two. `model.pt` holds the trained weights the export
+starts from, published so the build can be checked.
 
 - **Base model:** [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5)
   at revision `5c38ec7c` (MIT). `tokenizer.json` is its tokenizer, unchanged.
@@ -48,11 +52,12 @@ To rebuild a set and compare it with its release, you need Docker (linux/amd64)
 and Python 3:
 
 ```bash
-python3 verify.py lookup-check-v4 --inputs <directory with model.pt>
+python3 verify.py lookup-check-v4
 ```
 
-This gathers each input in `provenance.json`, using the file in `--inputs` if
-there is one and otherwise its recorded URL, and stops if any sha256 differs. It
+This downloads each input in `provenance.json` from its recorded URL and stops
+if any sha256 differs. `--inputs DIR` uses local copies from DIR instead, where
+it has them. It
 builds `lookup-check-v4/Dockerfile`, whose base image is pinned by digest and
 whose packages are installed from `requirements.txt` with `--require-hashes`,
 and it runs the export there with no network. It then compares each output with
@@ -61,13 +66,12 @@ release asset. It exits non-zero on any difference, and it removes its image
 afterwards unless you pass `--keep-image`.
 
 Public inputs are fetched from their source at a pinned revision rather than
-copied here. `model.pt` has no public source yet, so for now you supply it with
-`--inputs`.
+copied here. `model.pt` is attached to the set's release.
 
 To check a retrained `model.pt`:
 
 ```bash
-python3 verify.py lookup-check-v4 --inputs <directory with model.pt> --retrained <new model.pt> --train-data <train.jsonl>
+python3 verify.py lookup-check-v4 --retrained <new model.pt> --train-data <train.jsonl>
 ```
 
 This scores the first 2,000 training messages with both weight files. It

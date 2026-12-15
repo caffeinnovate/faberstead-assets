@@ -16,7 +16,7 @@
       "model.pt": {
         "sha256": "8e3a90ba741af83ce21fe3d4d82a51f71502c84823936f0e32fd37f3d9080276",
         "size": 133507087,
-        "url": null,
+        "url": "https://github.com/caffeinnovate/faberstead-assets/releases/download/lookup-check-v4/model.pt",
         "from": "training below"
       },
       "config.json": {
