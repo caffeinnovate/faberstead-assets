@@ -51,7 +51,7 @@
         "sha256": "9839bde5eb83120e918815dc470b920f34a332ed2070ac2c247eaf411e6e121d",
         "size": 5423317,
         "rows": 16000,
-        "url": null,
+        "url": "https://github.com/caffeinnovate/faberstead-assets/releases/download/lookup-check-v4/train.jsonl",
         "contents": "8,000 English first messages from allenai/WildChat-1M (ODC-BY 1.0) shards train-00011 to train-00013, each twice: prefixed 'tools: web' and 'tools: web, project, files, mail, calendar', clipped to the first and last 600 characters when longer than 1,200; y is a larger local model's lookup probability for that message and tool setting"
       }
     },

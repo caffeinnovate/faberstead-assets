@@ -17,9 +17,13 @@ files and the like) would make an answer better.
 | `model.onnx` | `4ce2945c15452b2762e1ea95c334ccd54e3b94ea73342a5f1b79d8fd09b9f19e` |
 | `tokenizer.json` | `d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66` |
 | `model.pt` | `8e3a90ba741af83ce21fe3d4d82a51f71502c84823936f0e32fd37f3d9080276` |
+| `train.jsonl` | `9839bde5eb83120e918815dc470b920f34a332ed2070ac2c247eaf411e6e121d` |
 
-Faberstead uses the first two. `model.pt` holds the trained weights the export
-starts from, published so the build can be checked.
+Faberstead uses the first two. The others are published so the build can be
+checked: `model.pt` is the trained weights the export starts from, and
+`train.jsonl` is the training data (16,000 rows: each message twice, once per
+tool setting, with the larger model's score). Its messages come from
+WildChat-1M, by Zhao et al. (ICLR 2024), under ODC-BY 1.0.
 
 - **Base model:** [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5)
   at revision `5c38ec7c` (MIT). `tokenizer.json` is its tokenizer, unchanged.
@@ -71,10 +75,11 @@ copied here. `model.pt` is attached to the set's release.
 To check a retrained `model.pt`:
 
 ```bash
-python3 verify.py lookup-check-v4 --retrained <new model.pt> --train-data <train.jsonl>
+python3 verify.py lookup-check-v4 --retrained <new model.pt>
 ```
 
-This scores the first 2,000 training messages with both weight files. It
+This downloads `train.jsonl` from the release (or uses `--train-data FILE`) and
+scores its first 2,000 messages with both weight files. It
 passes when no `p_lookup` moves by more than 1e-4 and none crosses the 3% bar
 Faberstead uses. A rerun of v4's training moved answers by at most 3.7e-6.
 

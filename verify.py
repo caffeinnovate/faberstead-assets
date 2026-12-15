@@ -2,7 +2,7 @@
 """Rebuild a published asset set and check it, byte for byte, against its provenance and release.
 
     python3 verify.py lookup-check-v4 [--inputs DIR] [--keep-image]
-    python3 verify.py lookup-check-v4 --retrained model.pt --train-data train.jsonl
+    python3 verify.py lookup-check-v4 --retrained model.pt [--train-data train.jsonl]
 
 1. Gathers the export inputs listed in <set>/provenance.json, from --inputs DIR if a file of
    that name is there, otherwise from its recorded URL, and stops if any sha256 differs.
@@ -66,7 +66,7 @@ def main():
     p.add_argument('--inputs', help='directory holding inputs that have no URL yet, or local copies')
     p.add_argument('--keep-image', action='store_true', help='keep the build image afterwards')
     p.add_argument('--retrained', help='a retrained model.pt to check for equivalence')
-    p.add_argument('--train-data', help='train.jsonl, for --retrained')
+    p.add_argument('--train-data', help='a local train.jsonl for --retrained (default: the release\'s)')
     a = p.parse_args()
     folder = os.path.join(ROOT, a.set)
     prov = json.load(open(os.path.join(folder, 'provenance.json')))
@@ -79,10 +79,11 @@ def main():
         docker('build', '--platform', 'linux/amd64', '-q', '-t', image, folder, stdout=subprocess.DEVNULL)
         try:
             if a.retrained:
-                if not a.train_data:
-                    sys.exit('--retrained needs --train-data')
                 shutil.copyfile(a.retrained, os.path.join(inputs, 'retrained.pt'))
-                shutil.copyfile(a.train_data, os.path.join(inputs, 'train.jsonl'))
+                if a.train_data:
+                    shutil.copyfile(a.train_data, os.path.join(inputs, 'train.jsonl'))
+                else:
+                    gather({'train.jsonl': prov['training']['data']['train.jsonl']}, a.inputs, inputs)
                 run = ['run', '--rm', '--network', 'none', '-v', f'{inputs}:/inputs:ro', '-v',
                        f'{os.path.join(folder, "equivalence.py")}:/opt/equivalence.py:ro', '--entrypoint', 'python',
                        image, '/opt/equivalence.py', '/inputs', '/inputs/retrained.pt', '/inputs/train.jsonl']
